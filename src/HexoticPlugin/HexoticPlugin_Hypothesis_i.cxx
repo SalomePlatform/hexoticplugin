@@ -40,7 +40,7 @@
 HexoticPlugin_Hypothesis_i::
 HexoticPlugin_Hypothesis_i (PortableServer::POA_ptr thePOA,
                             ::SMESH_Gen*            theGenImpl)
-  : SALOME::GenericObj_i( thePOA ),
+  : SALOME::GenericObj_i( thePOA ), 
     SMESH_Hypothesis_i( thePOA )
 {
   myBaseImpl = new ::HexoticPlugin_Hypothesis (theGenImpl->GetANewId(),
@@ -67,8 +67,8 @@ HexoticPlugin_Hypothesis_i::~HexoticPlugin_Hypothesis_i()
  *  HexoticPlugin_Hypothesis_i::SetHexoticIgnoreRidges
  *  HexoticPlugin_Hypothesis_i::SetHexoticInvalidElements
  *  HexoticPlugin_Hypothesis_i::SetHexoticSharpAngleThreshold
- *  HexoticPlugin_Hypothesis_i::SetHexoticNbProc
- *  HexoticPlugin_Hypothesis_i::SetHexoticWorkingDirectory
+ *  HexoticPlugin_Hypothesis_i::SetHexoticNbProc 
+ *  HexoticPlugin_Hypothesis_i::SetHexoticWorkingDirectory 
  *  HexoticPlugin_Hypothesis_i::SetHexoticSdMode
  *  HexoticPlugin_Hypothesis_i::SetVerbosity
  *  HexoticPlugin_Hypothesis_i::SetHexoticMaxMemory
@@ -170,7 +170,7 @@ void HexoticPlugin_Hypothesis_i::SetHexoticNbProc (CORBA::Long theValue)
 void HexoticPlugin_Hypothesis_i::SetHexoticWorkingDirectory(const char* path)
 {
   if (!path )
-    THROW_SALOME_CORBA_EXCEPTION( "Null working directory",SALOME_CMOD::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Null working directory",SALOME::BAD_PARAM );
 
   ASSERT(myBaseImpl);
   std::string file(path);
@@ -321,9 +321,9 @@ void HexoticPlugin_Hypothesis_i::SetOptionValue(const char* optionName, const ch
       }
     }
   } catch (const std::invalid_argument& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
   }
 }
 
@@ -336,9 +336,9 @@ char* HexoticPlugin_Hypothesis_i::GetOptionValue(const char* optionName)
     bool isDefault;
     return CORBA::string_dup(this->GetImpl()->GetOptionValue(optionName,&isDefault).c_str());
   } catch (const std::invalid_argument& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
   }
   return 0;
 }
@@ -356,9 +356,9 @@ void HexoticPlugin_Hypothesis_i::UnsetOption(const char* optionName) {
 
 //=============================================================================
 
-HexoticPLUGIN::string_array* HexoticPlugin_Hypothesis_i::GetOptionValues()
+HexoticPlugin::string_array* HexoticPlugin_Hypothesis_i::GetOptionValues()
 {
-  HexoticPLUGIN::string_array_var result = new HexoticPLUGIN::string_array();
+  HexoticPlugin::string_array_var result = new HexoticPlugin::string_array();
 
   const ::HexoticPlugin_Hypothesis::TOptionValues & opts = this->GetImpl()->GetOptionValues();
   result->length(opts.size());
@@ -383,9 +383,9 @@ HexoticPLUGIN::string_array* HexoticPlugin_Hypothesis_i::GetOptionValues()
 
 //=============================================================================
 
-HexoticPLUGIN::string_array* HexoticPlugin_Hypothesis_i::GetAdvancedOptionValues()
+HexoticPlugin::string_array* HexoticPlugin_Hypothesis_i::GetAdvancedOptionValues()
 {
-  HexoticPLUGIN::string_array_var result = new HexoticPLUGIN::string_array();
+  HexoticPlugin::string_array_var result = new HexoticPlugin::string_array();
 
   const ::HexoticPlugin_Hypothesis::TOptionValues & custom_opts = this->GetImpl()->GetCustomOptionValues();
   result->length(custom_opts.size());
@@ -406,7 +406,7 @@ HexoticPLUGIN::string_array* HexoticPlugin_Hypothesis_i::GetAdvancedOptionValues
 
 //=============================================================================
 
-void HexoticPlugin_Hypothesis_i::SetOptionValues(const HexoticPLUGIN::string_array& options)
+void HexoticPlugin_Hypothesis_i::SetOptionValues(const HexoticPlugin::string_array& options)
 {
   for (CORBA::ULong i = 0; i < options.length(); ++i)
   {
@@ -434,7 +434,7 @@ void HexoticPlugin_Hypothesis_i::SetOptionValues(const HexoticPLUGIN::string_arr
 
 //=============================================================================
 
-void HexoticPlugin_Hypothesis_i::SetAdvancedOptionValues(const HexoticPLUGIN::string_array& options)
+void HexoticPlugin_Hypothesis_i::SetAdvancedOptionValues(const HexoticPlugin::string_array& options)
 {
   SMESH::TPythonDump dump;
 
@@ -486,7 +486,7 @@ void HexoticPlugin_Hypothesis_i::SetAdvancedOption(const char* optionsAndValues)
     else
     {
       if ( nbPairs > 0 )
-        THROW_SALOME_CORBA_EXCEPTION( "Uneven number of options and values" ,SALOME_CMOD::BAD_PARAM );
+        THROW_SALOME_CORBA_EXCEPTION( "Uneven number of options and values" ,SALOME::BAD_PARAM );
       AddOption( option.c_str(), "" );
     }
   }
@@ -523,18 +523,18 @@ void HexoticPlugin_Hypothesis_i::SetTextOptions(const char* theOptions)
     SMESH::TPythonDump() << _this() << ".SetAdvancedOption( '" << theOptions << "' )";
 }
 
-HexoticPLUGIN::HexoticPluginSizeMapsList* HexoticPlugin_Hypothesis_i::GetSizeMaps ()
+HexoticPlugin::HexoticPluginSizeMapsList* HexoticPlugin_Hypothesis_i::GetSizeMaps ()
 {
   // Get the std::map < std::string entry, double size >
-  HexoticPLUGIN::HexoticPluginSizeMapsList_var result = new HexoticPLUGIN::HexoticPluginSizeMapsList();
+  HexoticPlugin::HexoticPluginSizeMapsList_var result = new HexoticPlugin::HexoticPluginSizeMapsList();
   const ::HexoticPlugin_Hypothesis::THexoticSizeMaps sizeMaps = this->GetImpl()->GetSizeMaps();
   result->length( sizeMaps.size() );
-
+  
   // Write the content into a CORBA sequence of struct{ entry=anEntry; size=aSize; }
-  ::HexoticPlugin_Hypothesis::THexoticSizeMaps::const_iterator it = sizeMaps.begin();
+  ::HexoticPlugin_Hypothesis::THexoticSizeMaps::const_iterator it = sizeMaps.begin(); 
   for ( int i = 0; it != sizeMaps.end(); i++, it++ )
   {
-    HexoticPLUGIN::HexoticPluginSizeMap_var aSizeMap = new HexoticPLUGIN::HexoticPluginSizeMap();
+    HexoticPlugin::HexoticPluginSizeMap_var aSizeMap = new HexoticPlugin::HexoticPluginSizeMap();
     aSizeMap->entry = CORBA::string_dup( it->first.c_str() );
     aSizeMap->size = it->second;
     result[i] = aSizeMap;
@@ -636,9 +636,9 @@ void HexoticPlugin_Hypothesis_i::SetImprintedFaces(const ::SMESH::long_array& th
  *  HexoticPlugin_Hypothesis_i::GetMaxSize
  *  HexoticPlugin_Hypothesis_i::GetHexoticIgnoreRidges
  *  HexoticPlugin_Hypothesis_i::GetHexoticInvalidElements
- *  HexoticPlugin_Hypothesis_i::GetHexoticSharpAngleThreshold
- *  HexoticPlugin_Hypothesis_i::GetHexoticNbProc
- *  HexoticPlugin_Hypothesis_i::GetHexoticWorkingDirectory
+ *  HexoticPlugin_Hypothesis_i::GetHexoticSharpAngleThreshold 
+ *  HexoticPlugin_Hypothesis_i::GetHexoticNbProc 
+ *  HexoticPlugin_Hypothesis_i::GetHexoticWorkingDirectory 
  *  HexoticPlugin_Hypothesis_i::GetHexoticSdMode
  *  HexoticPlugin_Hypothesis_i::GetVerbosity
  *  HexoticPlugin_Hypothesis_i::GetHexoticMaxMemory

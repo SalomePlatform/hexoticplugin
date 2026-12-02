@@ -35,7 +35,7 @@ INCLUDE_DIRECTORIES(
 )
 
 # additional preprocessor / compiler flags
-ADD_DEFINITIONS(
+ADD_DEFINITIONS(  
   ${OMNIORB_DEFINITIONS}
   ${OpenCASCADE_DEFINITIONS}
   ${BOOST_DEFINITIONS}
@@ -96,7 +96,7 @@ SET(HexoticEngine_SOURCES
 
 # scripts / static
 SET(_python_SCRIPTS
-  #__init__.py
+  __init__.py
   HexoticPLUGINBuilder.py
 )
 
@@ -108,4 +108,4 @@ INSTALL(TARGETS HexoticEngine EXPORT ${PROJECT_NAME}TargetGroup DESTINATION ${SA
 
 INSTALL(FILES ${HexoticEngine_HEADERS} DESTINATION ${SALOME_INSTALL_HEADERS})
 
-SALOME_INSTALL_SCRIPTS("${_python_SCRIPTS}" ${SALOME_INSTALL_HEXOPLG_SCRIPT_PYTHON}/salome/kernel/HexoticPLUGIN)
+SALOME_INSTALL_SCRIPTS("${_python_SCRIPTS}" ${SALOME_INSTALL_PYTHON}/salome/HexoticPLUGIN)
